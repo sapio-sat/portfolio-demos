@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Парсер каталогу — дашборд (демо)</title>
+<style>
+:root{--bg:#F3F4F7;--card:#fff;--ink:#14161C;--ink2:#5C6270;--ink3:#9AA0AC;--line:#E8EAF0;--accent:#4F46E5;--accent2:#EEF0FF;--ok:#12855A;--warn:#C2410C}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:14px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;background:#fff;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.brand i{width:30px;height:30px;border-radius:9px;background:var(--accent);display:flex;align-items:center;justify-content:center}
+.meta{font-size:12.5px;color:var(--ink2);display:flex;gap:14px;align-items:center}
+.pill{background:var(--accent2);color:var(--accent);font-weight:700;border-radius:20px;padding:5px 11px;font-size:12px}
+main{padding:24px 32px 40px;max-width:1440px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{background:#fff;border-radius:16px;padding:18px 20px}
+.kpi .l{font-size:12.5px;color:var(--ink2);font-weight:600}
+.kpi .v{font-size:30px;font-weight:800;letter-spacing:-1px;margin-top:6px}
+.kpi .s{font-size:12px;color:var(--ink3);margin-top:2px}
+.row{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:14px}
+.card{background:#fff;border-radius:16px;padding:18px 20px}
+.card h3{font-size:15px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline}
+.card h3 small{font-size:12px;color:var(--ink3);font-weight:600}
+.bars .b{display:grid;grid-template-columns:130px 1fr 54px;gap:10px;align-items:center;margin-bottom:9px;font-size:12.5px}
+.bars .b span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}
+.track{height:12px;background:#F1F2F6;border-radius:6px;overflow:hidden}
+.fill{height:100%;border-radius:6px;background:var(--accent)}
+.bars .b span:last-child{text-align:right;font-weight:700}
+.stars{display:flex;align-items:flex-end;gap:14px;height:150px;padding-top:6px}
+.stars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:12px;color:var(--ink2)}
+.stars .col{width:100%;border-radius:8px 8px 4px 4px;background:linear-gradient(#818CF8,var(--accent))}
+.stars b{color:var(--ink);font-size:12.5px}
+.tools{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tools input,.tools select{height:36px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:13px;background:#fff;color:var(--ink)}
+.tools input{flex:1;min-width:180px}
+.tools a{height:36px;border-radius:10px;padding:0 14px;background:var(--ink);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;text-decoration:none}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11.5px;color:var(--ink3);font-weight:700;text-transform:uppercase;letter-spacing:.4px;padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap}
+td{padding:10px;border-bottom:1px solid #F3F4F7;font-size:13px}
+td.t{max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+td.p{font-weight:700;white-space:nowrap}
+.cat{background:#F1F2F6;border-radius:7px;padding:3px 8px;font-size:12px;color:var(--ink2);white-space:nowrap}
+.st{color:#F59E0B;letter-spacing:1px;white-space:nowrap}
+.ok{color:var(--ok);font-weight:700;font-size:12px}
+.foot{font-size:12px;color:var(--ink3);margin-top:12px}
+@media (max-width:760px){
+ .top{padding:14px 16px;flex-direction:column;align-items:flex-start;gap:8px}
+ main{padding:14px 16px 30px}
+ .kpis{grid-template-columns:1fr 1fr}.kpi .v{font-size:24px}
+ .row{grid-template-columns:1fr}
+ .bars .b{grid-template-columns:96px 1fr 46px}
+ th:nth-child(3),td:nth-child(3),th:nth-child(5),td:nth-child(5){display:none}
+ td.t{max-width:150px}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></i>Price Monitor</div>
+  <div class="meta"><span class="pill">Демо-проєкт</span><span id="src"></span></div>
+</div>
+<main>
+  <div class="kpis">
+    <div class="kpi"><div class="l">Товарів зібрано</div><div class="v" id="k1">—</div><div class="s" id="k1s"></div></div>
+    <div class="kpi"><div class="l">Середня ціна</div><div class="v" id="k2">—</div><div class="s" id="k2s"></div></div>
+    <div class="kpi"><div class="l">В наявності</div><div class="v" id="k3">—</div><div class="s">частка позицій</div></div>
+    <div class="kpi"><div class="l">Середній рейтинг</div><div class="v" id="k4">—</div><div class="s">з 5 зірок</div></div>
+  </div>
+  <div class="row">
+    <div class="card"><h3>Середня ціна за категоріями <small>топ-8 за кількістю товарів</small></h3><div class="bars" id="bars"></div></div>
+    <div class="card"><h3>Розподіл рейтингу <small>кількість товарів</small></h3><div class="stars" id="stars"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <div class="tools">
+      <input id="q" placeholder="Пошук за назвою…">
+      <select id="cat"><option value="">Усі категорії</option></select>
+      <select id="sort"><option value="price_desc">Ціна ↓</option><option value="price_asc">Ціна ↑</option><option value="rating_desc">Рейтинг ↓</option><option value="title">Назва А–Я</option></select>
+      <a href="data.csv" download>Експорт CSV</a>
+    </div>
+    <table><thead><tr><th>Товар</th><th>Ціна</th><th>Категорія</th><th>Рейтинг</th><th>Наявність</th></tr></thead><tbody id="tb"></tbody></table>
+    <div class="foot" id="foot"></div>
+  </div>
+</main>
+<script src="data.js"></script>
+<script>
+const D = window.DATA, items = D.items, fmt = v => '£' + v.toFixed(2);
+const avg = a => a.reduce((s, x) => s + x, 0) / (a.length || 1);
+document.getElementById('src').textContent = 'Джерело: books.toscrape.com (навчальний сайт) · ' + new Date(D.meta.collected_at).toLocaleString('uk-UA', {dateStyle: 'medium', timeStyle: 'short'});
+const cats = {}; items.forEach(i => (cats[i.category] ||= []).push(i));
+const k = id => document.getElementById(id);
+k('k1').textContent = items.length; k('k1s').textContent = Object.keys(cats).length + ' категорій';
+const prices = items.map(i => i.price_gbp);
+k('k2').textContent = fmt(avg(prices)); k('k2s').textContent = 'від ' + fmt(Math.min(...prices)) + ' до ' + fmt(Math.max(...prices));
+k('k3').textContent = Math.round(100 * items.filter(i => i.in_stock).length / items.length) + '%';
+k('k4').textContent = avg(items.map(i => i.rating)).toFixed(1);
+const topCats = Object.entries(cats).sort((a, b) => b[1].length - a[1].length).slice(0, 8)
+  .map(([c, l]) => [c, avg(l.map(i => i.price_gbp)), l.length]);
+const mx = Math.max(...topCats.map(t => t[1]));
+k('bars').innerHTML = topCats.map(([c, v, n]) => `<div class="b"><span title="${c}">${c} · ${n}</span><div class="track"><div class="fill" style="width:${(100 * v / mx).toFixed(1)}%"></div></div><span>${fmt(v)}</span></div>`).join('');
+const rc = [1, 2, 3, 4, 5].map(r => items.filter(i => i.rating === r).length), rm = Math.max(...rc);
+k('stars').innerHTML = rc.map((n, i) => `<div><b>${n}</b><span class="col" style="height:${(100 * n / rm).toFixed(0)}%"></span>${'★'.repeat(i + 1)}</div>`).join('');
+Object.keys(cats).sort().forEach(c => k('cat').insertAdjacentHTML('beforeend', `<option>${c}</option>`));
+function render() {
+  const q = k('q').value.toLowerCase(), c = k('cat').value, s = k('sort').value;
+  let rows = items.filter(i => (!c || i.category === c) && i.title.toLowerCase().includes(q));
+  rows.sort({price_desc: (a, b) => b.price_gbp - a.price_gbp, price_asc: (a, b) => a.price_gbp - b.price_gbp,
+             rating_desc: (a, b) => b.rating - a.rating, title: (a, b) => a.title.localeCompare(b.title)}[s]);
+  k('tb').innerHTML = rows.slice(0, 12).map(i => `<tr><td class="t" title="${i.title}">${i.title}</td><td class="p">${fmt(i.price_gbp)}</td><td><span class="cat">${i.category}</span></td><td class="st">${'★'.repeat(i.rating)}<span style="color:#E5E7EB">${'★'.repeat(5 - i.rating)}</span></td><td class="ok">${i.in_stock ? 'В наявності' : 'Немає'}</td></tr>`).join('');
+  k('foot').textContent = `Показано ${Math.min(12, rows.length)} з ${rows.length}`;
+}
+['q', 'cat', 'sort'].forEach(id => k(id).addEventListener('input', render)); render();
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telegram-бот замовлень для кав'ярні — демо</title>
+<style>
+:root{--tg:#2AABEE;--bg:#0F1720;--ink:#fff;--muted:#8FA3B5}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;background:radial-gradient(1200px 700px at 80% -10%,#1d3a52 0,transparent 60%),var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;align-items:center}
+.wrap{width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:48px 40px;display:grid;grid-template-columns:1fr 400px;gap:60px;align-items:center}
+.tag{display:inline-block;background:var(--tg);color:#fff;font-weight:800;font-size:13px;border-radius:30px;padding:7px 14px}
+h1{font-size:50px;line-height:1.05;letter-spacing:-1.6px;margin:20px 0 16px;font-weight:800}
+h1 span{color:var(--tg)}
+.lead{font-size:18px;line-height:1.55;color:#B8C7D4;max-width:520px}
+.feat{margin-top:28px;display:grid;gap:12px}
+.feat div{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:#D7E2EB;line-height:1.45}
+.feat b{flex:0 0 30px;height:30px;border-radius:9px;background:#1B2B3A;display:flex;align-items:center;justify-content:center;font-size:15px}
+.stack{margin-top:28px;display:flex;gap:8px;flex-wrap:wrap}
+.stack span{border:1.5px solid #2A3E50;border-radius:30px;padding:7px 13px;font-size:13.5px;color:#C9D6E1;font-weight:600}
+.hint{margin-top:22px;font-size:13.5px;color:var(--muted)}
+.phone{width:400px;height:820px;border-radius:56px;background:#05080B;padding:14px;box-shadow:0 40px 90px rgba(0,0,0,.55);border:2px solid #22313F}
+.scr{width:100%;height:100%;border-radius:44px;overflow:hidden;display:flex;flex-direction:column;background:#C9DCC5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='%23b6cdb1' fill-opacity='.55'%3E%3Ccircle cx='10' cy='10' r='3'/%3E%3Cpath d='M50 20l6 10H44z'/%3E%3Crect x='20' y='50' width='9' height='9' rx='2'/%3E%3Ccircle cx='62' cy='62' r='4'/%3E%3C/g%3E%3C/svg%3E")}
+.th{background:#fff;color:#000;display:flex;align-items:center;gap:10px;padding:42px 14px 10px;border-bottom:1px solid #e5e5e5}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#8B5E3C,#C9A27E);display:flex;align-items:center;justify-content:center;font-size:19px}
+.th b{font-size:15.5px;display:block}
+.th small{font-size:12.5px;color:#8a8a8a}
+.msgs{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth}
+.m{max-width:82%;padding:8px 11px 6px;border-radius:16px;font-size:14.5px;line-height:1.38;color:#000;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.m.b{background:#fff;align-self:flex-start;border-bottom-left-radius:5px}
+.m.u{background:#EEFFDE;align-self:flex-end;border-bottom-right-radius:5px}
+.m .t{font-size:11px;color:#9aa5a0;text-align:right;margin-top:2px}
+.kb{display:grid;grid-template-columns:1fr 1fr;gap:5px;align-self:stretch;margin:-2px 0 4px;max-width:82%}
+.kb button{border:0;border-radius:10px;background:rgba(255,255,255,.72);backdrop-filter:blur(6px);color:#1a6fb0;font-weight:600;font-size:13.5px;padding:9px 6px;cursor:pointer;font-family:inherit}
+.kb button.w{grid-column:span 2}
+.kb button:hover{background:#fff}
+.inp{background:#fff;display:flex;align-items:center;gap:10px;padding:9px 12px 26px;color:#9a9a9a;font-size:15px}
+.inp div{flex:1;background:#F1F1F4;border-radius:20px;padding:9px 14px}
+@media (max-width:900px){
+ .wrap{grid-template-columns:1fr;padding:20px 16px;gap:24px}
+ h1{font-size:32px}.lead{font-size:16px}
+ .phone{width:100%;max-width:400px;height:720px;margin:0 auto;border-radius:44px}
+ .scr{border-radius:34px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div>
+  <span class="tag">Демо-проєкт</span>
+  <h1>Telegram-бот замовлень<br>для кав'ярні <span>«Зерно»</span></h1>
+  <p class="lead">Гість замовляє каву з телефона і забирає без черги. Бариста отримує замовлення в робочий чат, а власник — звіт у Google Таблицях.</p>
+  <div class="feat">
+   <div><b>☕</b>Меню з категоріями, кошик і вибір часу видачі</div>
+   <div><b>🔔</b>Сповіщення бариста та статус «Готово» для гостя</div>
+   <div><b>📊</b>Замовлення автоматично падають у Google Sheets</div>
+   <div><b>🎁</b>Кожна 6-та кава безкоштовно — бонуси рахує бот</div>
+  </div>
+  <div class="stack"><span>Python</span><span>aiogram 3</span><span>Google Sheets API</span><span>SQLite</span><span>Docker</span></div>
+  <p class="hint">Це інтерактивна симуляція: натискайте кнопки в телефоні, щоб пройти замовлення.</p>
+ </div>
+ <div class="phone"><div class="scr">
+  <div class="th"><div class="av">☕</div><div><b>Зерно · кава з собою</b><small>бот</small></div></div>
+  <div class="msgs" id="msgs"></div>
+  <div class="inp"><div>Повідомлення</div></div>
+ </div></div>
+</div>
+<script>
+const M = document.getElementById('msgs');
+const menu = {
+  'Кава': [['Еспресо', 45], ['Американо', 55], ['Капучино', 70], ['Флет вайт', 80]],
+  'Не кава': [['Какао', 65], ['Матча лате', 90], ['Чай', 40]],
+  'Десерти': [['Круасан', 60], ['Чізкейк', 95]]
+};
+let cart = [];
+const now = () => new Date().toTimeString().slice(0, 5);
+function msg(text, who = 'b') {
+  const d = document.createElement('div'); d.className = 'm ' + who;
+  d.innerHTML = text + '<div class="t">' + now() + (who === 'u' ? ' ✓✓' : '') + '</div>';
+  M.appendChild(d); M.scrollTop = M.scrollHeight;
+}
+function kb(buttons) {
+  const k = document.createElement('div'); k.className = 'kb';
+  buttons.forEach(([label, fn, wide]) => {
+    const b = document.createElement('button'); b.textContent = label; if (wide) b.className = 'w';
+    b.onclick = () => { k.remove(); msg(label, 'u'); setTimeout(fn, 350); };
+    k.appendChild(b);
+  });
+  M.appendChild(k); M.scrollTop = M.scrollHeight;
+}
+const total = () => cart.reduce((s, [, p]) => s + p, 0);
+function start() {
+  msg('Привіт! Я бот кав\'ярні «Зерно» ☕\nЗамовте напій заздалегідь — заберете без черги.');
+  kb([['📋 Меню', showCats], ['🛒 Кошик', showCart], ['🎁 Мої бонуси', bonus], ['📍 Адреса', addr]]);
+}
+function showCats() { msg('Оберіть категорію:'); kb(Object.keys(menu).map(c => [c, () => showItems(c)]).concat([['⬅️ Назад', start, true]])); }
+function showItems(c) {
+  msg(c + ':\n' + menu[c].map(([n, p]) => `• ${n} — ${p} грн`).join('\n'));
+  kb(menu[c].map(([n, p]) => [`${n} · ${p}`, () => { cart.push([n, p]); added(n); }]).concat([['⬅️ Категорії', showCats, true]]));
+}
+function added(n) { msg(`✅ ${n} у кошику. Разом: ${total()} грн`); kb([['➕ Ще щось', showCats], ['🛒 Оформити', showCart]]); }
+function showCart() {
+  if (!cart.length) { msg('Кошик порожній 🙂'); return kb([['📋 Меню', showCats]]); }
+  msg('🛒 Ваше замовлення:\n' + cart.map(([n, p]) => `• ${n} — ${p} грн`).join('\n') + `\n\nРазом: <b>${total()} грн</b>`);
+  kb([['⏱ Коли заберете?', when, true], ['🗑 Очистити', () => { cart = []; start(); }]]);
+}
+function when() { msg('Через скільки хвилин заберете?'); kb([['5 хв', () => confirm(5)], ['10 хв', () => confirm(10)], ['15 хв', () => confirm(15)], ['20 хв', () => confirm(20)]]); }
+function confirm(min) {
+  const t = new Date(Date.now() + min * 60000).toTimeString().slice(0, 5);
+  msg(`Замовлення <b>№1024</b> прийнято 👍\nГотуємо до ${t}. Оплата при отриманні або карткою.`);
+  setTimeout(() => msg('👨‍🍳 Бариста почав готувати'), 1400);
+  setTimeout(() => { msg('☕ Готово! Чекаємо вас на Дерибасівській, 12.\n+1 штамп: у вас 4 з 6 🎁'); cart = []; kb([['📋 Нове замовлення', showCats, true]]); }, 3000);
+}
+function bonus() { msg('🎁 У вас 3 з 6 штампів.\nЩе 3 кави — і шоста безкоштовно.'); kb([['📋 Меню', showCats], ['⬅️ Назад', start]]); }
+function addr() { msg('📍 Одеса, Дерибасівська, 12\nПн–Нд 7:30–21:00'); kb([['📋 Меню', showCats], ['⬅️ Назад', start]]); }
+msg('/start', 'u'); setTimeout(start, 300);
+// #demo: автоматично проходить сценарій (для скриншота в портфоліо)
+if (location.hash === '#demo') {
+  M.style.scrollBehavior = 'auto';
+  const press = label => { const b = [...M.querySelectorAll('.kb button')].reverse().find(x => x.textContent.startsWith(label)); if (b) b.click(); };
+  [['📋 Меню', 900], ['Кава', 1800], ['Капучино', 2700], ['➕ Ще щось', 3600], ['Десерти', 4500], ['Круасан', 5400], ['🛒 Оформити', 6300], ['⏱', 7200], ['10 хв', 8100]]
+    .forEach(([l, t]) => setTimeout(() => press(l), t));
+}
+</script>
+</body>
+</html>

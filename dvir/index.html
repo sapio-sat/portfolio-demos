@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Двір — заявки мешканців для ОСББ</title>
+<style>
+:root{--ink:#12201A;--ink2:#4F5D56;--bg:#F6F4EE;--green:#1F7A54;--green2:#E3F1EA;--lime:#C8F169;--card:#fff;--line:#E6E2D8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.5px}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--green);display:flex;align-items:center;justify-content:center}
+.menu{display:flex;gap:34px;font-size:15px;color:var(--ink2);font-weight:500}
+.cta{display:flex;gap:10px;align-items:center}
+.btn{height:46px;padding:0 22px;border-radius:14px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px;border:0}
+.btn.pri{background:var(--ink);color:#fff}
+.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:42px 0 70px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--green2);color:var(--green);font-weight:700;font-size:13px;border-radius:30px;padding:7px 14px}
+h1{font-size:62px;line-height:1.02;letter-spacing:-2.4px;margin:22px 0 20px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--lime) 62%)}
+.lead{font-size:19px;line-height:1.5;color:var(--ink2);max-width:520px}
+.hero .cta{margin-top:30px}
+.proof{display:flex;gap:26px;margin-top:34px;color:var(--ink2);font-size:14px}
+.proof b{display:block;color:var(--ink);font-size:24px;letter-spacing:-.5px}
+.mock{position:relative;height:560px}
+.panel{position:absolute;right:0;top:10px;width:450px;background:#fff;border-radius:24px;box-shadow:0 30px 70px rgba(18,32,26,.13);padding:22px}
+.panel h4{font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.panel h4 span{font-size:12px;color:var(--ink2);font-weight:600}
+.row{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #F0EDE6}
+.row:last-child{border:0}
+.ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.rt{font-size:14px;font-weight:650}
+.rs{font-size:12px;color:var(--ink2);margin-top:2px}
+.st{font-size:11.5px;font-weight:700;border-radius:8px;padding:4px 8px}
+.phone{position:absolute;left:-95px;bottom:0;width:210px;height:390px;border-radius:36px;background:#12201A;padding:9px;box-shadow:0 30px 60px rgba(18,32,26,.25)}
+.phone .s{background:#fff;border-radius:28px;height:100%;padding:34px 14px 14px;position:relative;overflow:hidden}
+.phone .s .q{font-size:13px;font-weight:800;margin-bottom:10px}
+.qr{width:96px;height:96px;margin:6px auto 12px;background:repeating-conic-gradient(var(--ink) 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:8px;border:6px solid #fff;outline:2px solid var(--ink)}
+.field{background:#F4F2EC;border-radius:10px;padding:9px 10px;font-size:11.5px;color:var(--ink2);margin-bottom:8px}
+.phone .btn{width:100%;height:38px;justify-content:center;font-size:13px;border-radius:11px}
+.badge{position:absolute;right:24px;bottom:30px;background:var(--lime);border-radius:18px;padding:14px 16px;font-size:13px;font-weight:700;box-shadow:0 16px 40px rgba(18,32,26,.12)}
+.badge b{display:block;font-size:26px;letter-spacing:-.6px}
+section.f{padding:20px 0 80px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.card{background:#fff;border-radius:22px;padding:26px}
+.card .n{width:44px;height:44px;border-radius:13px;background:var(--green2);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px}
+.card h3{font-size:19px;letter-spacing:-.3px;margin-bottom:8px}
+.card p{font-size:15px;line-height:1.5;color:var(--ink2)}
+h2{font-size:40px;letter-spacing:-1.3px;line-height:1.1;max-width:640px}
+@media (max-width:700px){
+  .wrap{padding:0 20px}
+  nav{height:64px}.menu,.cta .sec{display:none}
+  .btn{height:42px;padding:0 16px;font-size:14px}
+  .hero{grid-template-columns:1fr;padding:20px 0 40px;gap:20px}
+  h1{font-size:38px;letter-spacing:-1.3px;margin:16px 0 14px}
+  .lead{font-size:16px}
+  .hero .cta{margin-top:22px}.hero .cta .btn{flex:1;justify-content:center}
+  .proof{gap:14px;margin-top:24px;font-size:12px}.proof b{font-size:16px;white-space:nowrap}
+  .mock{height:330px}
+  .panel{width:100%;left:0;right:auto;top:0;padding:16px}
+  .panel .row:nth-child(n+4){display:none}
+  .phone,.badge{display:none}
+  .grid{grid-template-columns:1fr}
+  h2{font-size:28px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8F169" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></i>Двір</div>
+    <div class="menu"><span>Можливості</span><span>Для голів ОСББ</span><span>Ціни</span><span>Питання</span></div>
+    <div class="cta"><button class="btn sec">Увійти</button><button class="btn pri">Спробувати безкоштовно</button></div>
+  </nav>
+
+  <div class="hero">
+    <div>
+      <span class="tag">● Для ОСББ та керуючих компаній</span>
+      <h1>Заявки мешканців <em>без хаосу</em> в чатах</h1>
+      <p class="lead">Мешканець сканує QR у під'їзді й описує проблему з фото. Заявка одразу йде майстру, голова бачить статус, а на зборах є звіт.</p>
+      <div class="cta"><button class="btn pri">Підключити будинок</button><button class="btn sec">Як це працює</button></div>
+      <div class="proof"><div><b>2 хв</b>на підключення</div><div><b>0 застосунків</b>для мешканців</div><div><b>UA · RU · EN</b>інтерфейс</div></div>
+    </div>
+    <div class="mock">
+      <div class="panel">
+        <h4>Заявки · Будинок на Фонтанській, 14 <span>сьогодні</span></h4>
+        <div class="row"><div class="ic" style="background:#FFF1E0">💡</div><div><div class="rt">Не світить лампа на 3 поверсі</div><div class="rs">Під'їзд 2 · кв. 41 · 2 фото</div></div><span class="st" style="background:#FFF1E0;color:#B4580B">Нова</span></div>
+        <div class="row"><div class="ic" style="background:#E6F0FC">💧</div><div><div class="rt">Протікає дах над 9 поверхом</div><div class="rs">Під'їзд 1 · майстер Олег</div></div><span class="st" style="background:#E6F0FC;color:#1D6FD1">В роботі</span></div>
+        <div class="row"><div class="ic" style="background:#E3F1EA">🚪</div><div><div class="rt">Не зачиняються двері в під'їзд</div><div class="rs">Під'їзд 3 · закрито за 4 год</div></div><span class="st" style="background:#E3F1EA;color:#1F7A54">Виконано</span></div>
+        <div class="row"><div class="ic" style="background:#F3EEFF">🛗</div><div><div class="rt">Ліфт зупиняється між поверхами</div><div class="rs">Під'їзд 2 · передано в сервіс</div></div><span class="st" style="background:#F3EEFF;color:#6B4BD6">Підрядник</span></div>
+      </div>
+      <div class="phone"><div class="s">
+        <div class="q">Нова заявка</div>
+        <div class="qr"></div>
+        <div class="field">Що сталося?</div>
+        <div class="field">📷 Додати фото</div>
+        <div class="field">Квартира №</div>
+        <button class="btn lime">Надіслати</button>
+      </div></div>
+      <div class="badge"><b>87%</b>заявок закрито вчасно</div>
+    </div>
+  </div>
+</div>
+
+<section class="f"><div class="wrap">
+  <h2>Усе, що потрібно голові ОСББ, в одному місці</h2>
+  <div class="grid">
+    <div class="card"><div class="n">📱</div><h3>QR у кожному під'їзді</h3><p>Мешканці подають заявку з телефона без реєстрації та застосунків.</p></div>
+    <div class="card"><div class="n">👷</div><h3>Майстри в Telegram</h3><p>Заявка приходить виконавцю в бот, він змінює статус і додає фото результату.</p></div>
+    <div class="card"><div class="n">📊</div><h3>Звіт для зборів</h3><p>Кількість заявок, терміни та витрати за місяць — одним PDF.</p></div>
+  </div>
+</div></section>
+<div style="position:fixed;left:0;right:0;bottom:0;background:#12201A;color:#C8F169;font:600 13px -apple-system,Arial,sans-serif;text-align:center;padding:9px 12px;z-index:9">Демо-проєкт для портфоліо: сервіс «Двір» вигаданий, дані умовні.</div>
+</body>
+</html>
