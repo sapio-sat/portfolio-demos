@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Двір — панель голови ОСББ</title>
+<link rel="stylesheet" href="../assets/ui.css">
+<style>
+body{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+aside{background:#fff;border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.bld{margin:22px 4px 18px;padding:12px;border-radius:14px;background:var(--bg)}
+.bld b{display:block;font-size:14px}
+.bld small{font-size:12px;color:var(--ink2)}
+.nav{display:grid;gap:2px}
+.nav button{display:flex;align-items:center;gap:11px;height:42px;padding:0 12px;border-radius:11px;font-weight:600;color:var(--ink2);text-align:left;font-size:14.5px}
+.nav button:hover{background:var(--bg)}
+.nav button.on{background:var(--ink);color:#fff}
+.nav .cnt{margin-left:auto;background:var(--lime);color:var(--ink);border-radius:7px;font-size:11.5px;font-weight:800;padding:2px 7px}
+.nav button.on .cnt{background:var(--lime)}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:10px 6px;border-top:1px solid var(--line2)}
+.me .ava{width:36px;height:36px;border-radius:50%;background:var(--green2);color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.me b{font-size:13.5px;display:block}.me small{font-size:12px;color:var(--ink3)}
+main{padding:28px 34px 50px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px;gap:16px;flex-wrap:wrap}
+.top h1{font-size:30px;letter-spacing:-1px}
+.top p{color:var(--ink2);margin-top:4px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.kpi{background:#fff;border-radius:18px;padding:18px}
+.kpi small{font-size:13px;color:var(--ink2);font-weight:600}
+.kpi b{display:block;font-size:30px;letter-spacing:-1px;margin:6px 0 4px}
+.kpi span{font-size:12.5px;font-weight:650}
+.up{color:var(--green)}.down{color:var(--red)}
+.g2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:14px}
+.card h3{font-size:16px;letter-spacing:-.2px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.card h3 small{font-size:12.5px;color:var(--ink3);font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:10px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;color:var(--ink3);height:100%;justify-content:flex-end}
+.bars i{display:block;width:100%;max-width:44px;border-radius:8px 8px 4px 4px;background:#DCEBE3;position:relative}
+.bars i em{position:absolute;top:-19px;left:0;right:0;text-align:center;font-style:normal;font-size:11.5px;font-weight:700;color:var(--ink2)}
+.bars div:last-child i{background:var(--green)}
+.cats{display:grid;gap:12px}
+.cats div{display:grid;grid-template-columns:160px 1fr 30px;gap:10px;align-items:center;font-size:13.5px}
+.cats b{text-align:right;font-size:13px}
+.list .r{display:grid;grid-template-columns:38px 1fr auto auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line2);cursor:pointer}
+.list .r:last-child{border:0}
+.rt{font-size:14px;font-weight:650}.rs{font-size:12px;color:var(--ink2);margin-top:2px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:14px;overflow-x:auto;padding-bottom:10px}
+.col{background:#ECE9E1;border-radius:18px;padding:12px;min-height:420px;transition:background .15s}
+.col.over{background:#DCEBE3}
+.col h4{font-size:13.5px;display:flex;align-items:center;gap:8px;padding:2px 4px 12px}
+.col h4 span{background:#fff;border-radius:7px;padding:1px 7px;font-size:12px}
+.tk{background:#fff;border-radius:14px;padding:12px;margin-bottom:9px;cursor:grab;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .12s,box-shadow .12s}
+.tk:hover{box-shadow:0 8px 18px rgba(18,32,26,.1)}
+.tk.drag{opacity:.4}
+.tk .h{display:flex;gap:9px;align-items:flex-start}
+.tk .ic{width:30px;height:30px;font-size:15px;border-radius:9px}
+.tk .t{font-size:13.5px;font-weight:650;line-height:1.3}
+.tk .m{font-size:11.5px;color:var(--ink3);margin-top:8px;display:flex;justify-content:space-between;gap:6px}
+.tk .who{font-size:11.5px;color:var(--ink2);margin-top:6px;font-weight:600}
+.tk .new{background:var(--lime);border-radius:6px;padding:1px 6px;font-weight:800;color:var(--ink);font-size:10.5px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--ink3);font-weight:650;padding:0 10px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line2)}
+tr:hover td{background:#FBFAF6}
+.tools{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.tools .input{width:240px;height:40px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100vw;background:var(--bg);box-shadow:-20px 0 50px rgba(18,32,26,.15);padding:26px;transform:translateX(105%);transition:transform .25s;z-index:70;overflow:auto}
+.drawer.open{transform:none}
+.drawer h3{font-size:20px;letter-spacing:-.4px}
+select.input{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234F5D56' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center}
+.ch-row{display:flex;gap:8px;flex-wrap:wrap}
+.preview{background:#E5EEE9;border-radius:18px;padding:16px;margin-top:8px}
+.bubble{background:#fff;border-radius:16px 16px 16px 4px;padding:12px 14px;max-width:320px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.bubble b{display:block;margin-bottom:4px}
+.bubble p{font-size:14px;color:var(--ink2);line-height:1.45}
+.report{background:#fff;border-radius:18px;padding:34px;max-width:780px}
+.report h2{font-size:24px;letter-spacing:-.6px}
+.report .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.report .grid4 div{background:var(--bg);border-radius:14px;padding:14px}
+.report .grid4 b{display:block;font-size:24px;letter-spacing:-.6px}
+.report .grid4 small{font-size:12px;color:var(--ink2)}
+.mob-nav{display:none}
+@media print{aside,.top .btn,.mob-nav{display:none!important}body{display:block;background:#fff}main{padding:0}}
+@media (max-width:900px){
+ body{display:block}
+ aside{display:none}
+ main{padding:16px 14px 40px}
+ .mob-nav{display:flex;gap:6px;overflow-x:auto;padding:12px 14px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;scrollbar-width:none}
+ .mob-nav button{height:36px;padding:0 13px;border-radius:10px;font-weight:650;font-size:13.5px;color:var(--ink2);white-space:nowrap;background:var(--bg)}
+ .mob-nav button.on{background:var(--ink);color:#fff}
+ .kpis{grid-template-columns:1fr 1fr}
+ .kpi b{font-size:24px}
+ .g2{grid-template-columns:1fr}
+ .top h1{font-size:24px}
+ .board{grid-template-columns:repeat(4,78vw)}
+ .tbl-wrap{overflow-x:auto}
+ .report{padding:20px}.report .grid4{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<aside>
+  <a class="logo" href="../"><i><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C8F169" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></i>Двір</a>
+  <div class="bld"><b id="bname"></b><small>Одеса · 3 під'їзди · 120 квартир</small></div>
+  <div class="nav" id="nav"></div>
+  <div class="me"><div class="ava">ОЛ</div><div><b>Олена Литвин</b><small>голова правління</small></div></div>
+</aside>
+<div class="mob-nav" id="mnav"></div>
+<main id="main"></main>
+<div class="drawer" id="drawer"></div>
+
+<script src="../assets/store.js"></script>
+<script>
+const {CATS,STATUSES,MASTERS,ago,money}=Dvir;
+let page=location.hash.slice(1)||'overview', aptFilter='all', aptQ='', annCh=['telegram','viber'], openId=null;
+const PAGES=[['overview','📊','Огляд'],['requests','🛠','Заявки'],['apts','🏠','Квартири й внески'],['ann','📣','Оголошення'],['polls','🗳','Голосування'],['report','📄','Звіт для зборів']];
+const pill=s=>`<span class="pill" style="background:${STATUSES[s].bg};color:${STATUSES[s].fg}">${STATUSES[s].name}</span>`;
+
+function stats(s){
+  const a=s.apartments, paid=a.filter(x=>!x.debt).length, debtors=a.filter(x=>x.debt), debt=debtors.reduce((t,x)=>t+x.debt,0);
+  const R=s.requests, done=R.filter(r=>r.status==='done'), avgH=done.length?Math.round(done.reduce((t,r)=>t+(r.closed-r.created),0)/done.length/36e5):0;
+  return {paid,paidPct:Math.round(paid/a.length*100),debtors,debt,nw:R.filter(r=>r.status==='new').length,work:R.filter(r=>r.status==='work'||r.status==='contractor').length,done:done.length,avgH,fees:a.reduce((t,x)=>t+x.fee,0)};
+}
+function nav(){
+  const s=Dvir.get(),st=stats(s);
+  const cnt={requests:st.nw};
+  document.getElementById('nav').innerHTML=PAGES.map(([k,i,n])=>`<button class="${page===k?'on':''}" onclick="go('${k}')"><span>${i}</span>${n}${cnt[k]?`<span class="cnt">${cnt[k]}</span>`:''}</button>`).join('');
+  document.getElementById('mnav').innerHTML=PAGES.map(([k,i,n])=>`<button class="${page===k?'on':''}" onclick="go('${k}')">${i} ${n}${cnt[k]?' · '+cnt[k]:''}</button>`).join('');
+  document.getElementById('bname').textContent=s.building.name;
+}
+function go(p){page=p;history.replaceState(null,'','#'+p);closeD();render();window.scrollTo(0,0)}
+
+function render(){
+  nav();
+  const s=Dvir.get(),st=stats(s),m=document.getElementById('main');
+  if(page==='overview'){
+    const wk=s.weekly.concat([s.requests.filter(r=>Date.now()-r.created<7*864e5).length]).slice(-8),mx=Math.max(...wk);
+    const cc={};s.requests.forEach(r=>cc[r.cat]=(cc[r.cat]||0)+1);const cmax=Math.max(...Object.values(cc));
+    const months=['лип','сер','вер','жов','лис','гру'],col=s.collected.slice(0,5).concat([st.paidPct]);
+    m.innerHTML=`<div class="top"><div><h1>Добрий день, Олено</h1><p>Ось що відбувається в будинку сьогодні</p></div><button class="btn pri" onclick="go('ann')">📣 Нове оголошення</button></div>
+    <div class="kpis">
+      <div class="kpi"><small>Нові заявки</small><b>${st.nw}</b><span class="${st.nw?'down':'up'}">${st.nw?'чекають на майстра':'усі розподілені'}</span></div>
+      <div class="kpi"><small>У роботі</small><b>${st.work}</b><span class="muted">у середньому ${st.avgH} год до закриття</span></div>
+      <div class="kpi"><small>Внески за грудень</small><b>${st.paidPct}%</b><span class="up">${st.paid} з ${s.apartments.length} квартир</span></div>
+      <div class="kpi"><small>Заборгованість</small><b>${money(st.debt)}</b><span class="down">${st.debtors.length} квартир з боргом</span></div>
+    </div>
+    <div class="g2">
+      <div class="card"><h3>Заявки за тижнями <small>останні 8 тижнів</small></h3><div class="bars">${wk.map((v,i)=>`<div><i style="height:${v/mx*130}px"><em>${v}</em></i>${i===wk.length-1?'цей':'-'+(wk.length-1-i)+' т.'}</div>`).join('')}</div></div>
+      <div class="card"><h3>Збір внесків <small>% квартир, що сплатили</small></h3><div class="bars">${col.map((v,i)=>`<div><i style="height:${v*1.4}px"><em>${v}%</em></i>${months[i]}</div>`).join('')}</div></div>
+    </div>
+    <div class="g2">
+      <div class="card list"><h3>Останні заявки <button class="btn sm sec" onclick="go('requests')">Дошка заявок →</button></h3>${s.requests.slice().sort((a,b)=>b.created-a.created).slice(0,5).map(r=>`<div class="r" onclick="openReq(${r.id})"><div class="ic" style="background:${CATS[r.cat].bg}">${CATS[r.cat].icon}</div><div><div class="rt">${r.title}</div><div class="rs">кв. ${r.apt} · ${ago(r.created)}${r.master?' · '+r.master.split(' · ')[0]:''}</div></div>${pill(r.status)}<span></span></div>`).join('')}</div>
+      <div class="card"><h3>Що турбує мешканців</h3><div class="cats">${Object.entries(cc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div><span>${CATS[k].icon} ${CATS[k].name}</span><div class="bar"><i style="width:${v/cmax*100}%"></i></div><b>${v}</b></div>`).join('')}</div></div>
+    </div>`;
+  }
+  if(page==='requests'){
+    const cols=['new','work','contractor','done'];
+    m.innerHTML=`<div class="top"><div><h1>Заявки</h1><p>Перетягніть картку, щоб змінити статус. Мешканець побачить зміну одразу.</p></div></div>
+    <div class="board">${cols.map(c=>{const list=s.requests.filter(r=>r.status===c).sort((a,b)=>b.created-a.created);
+      return `<div class="col" data-st="${c}" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="drop(event,'${c}')"><h4>${pill(c)}<span>${list.length}</span></h4>
+      ${list.map(r=>`<div class="tk" draggable="true" ondragstart="drag(event,${r.id})" ondragend="this.classList.remove('drag')" onclick="openReq(${r.id})"><div class="h"><div class="ic" style="background:${CATS[r.cat].bg}">${CATS[r.cat].icon}</div><div class="t">${r.title}</div></div>${r.master?`<div class="who">👷 ${r.master.split(' · ')[0]}</div>`:''}<div class="m"><span>№${r.id} · кв. ${r.apt}</span><span>${Date.now()-r.created<36e5*3&&c==='new'?'<span class="new">NEW</span>':ago(r.created)}</span></div></div>`).join('')}</div>`}).join('')}</div>`;
+  }
+  if(page==='apts'){
+    let a=s.apartments.slice();
+    if(aptFilter==='debt')a=a.filter(x=>x.debt);
+    if(aptQ)a=a.filter(x=>String(x.n)===aptQ.trim()||x.owner.toLowerCase().includes(aptQ.toLowerCase()));
+    if(aptFilter==='debt')a.sort((x,y)=>y.debt-x.debt);
+    m.innerHTML=`<div class="top"><div><h1>Квартири й внески</h1><p>Сплатили ${st.paid} з ${s.apartments.length} · борг ${money(st.debt)}</p></div><button class="btn pri" onclick="remindAll()">🔔 Нагадати всім боржникам (${st.debtors.length})</button></div>
+    <div class="card"><div class="tools"><input class="input" placeholder="Пошук: номер або прізвище" value="${aptQ}" oninput="aptQ=this.value;renderKeep(this)"><div class="chips"><button class="chip ${aptFilter==='all'?'on':''}" onclick="aptFilter='all';render()">Усі</button><button class="chip ${aptFilter==='debt'?'on':''}" onclick="aptFilter='debt';render()">Боржники · ${st.debtors.length}</button></div></div>
+    <div class="tbl-wrap"><table><tr><th>Кв.</th><th>Власник</th><th>Під'їзд / поверх</th><th>Площа</th><th>Внесок</th><th>Стан</th><th></th></tr>
+    ${a.slice(0,60).map(x=>`<tr><td><b>${x.n}</b></td><td>${x.owner}</td><td class="muted">${x.entrance} / ${x.floor}</td><td class="muted">${x.area} м²</td><td>${money(x.fee)}</td><td>${x.debt?`<span class="pill" style="background:var(--red2);color:var(--red)">борг ${money(x.debt)}</span>`:'<span class="pill" style="background:var(--green2);color:var(--green)">сплачено</span>'}</td><td style="text-align:right">${x.debt?`<button class="btn sm sec" onclick="remind(${x.n})">Нагадати</button>`:''}</td></tr>`).join('')}
+    </table></div>${a.length>60?`<p class="faint" style="font-size:13px;margin-top:12px">Показано 60 з ${a.length}. Скористайтеся пошуком.</p>`:''}</div>`;
+  }
+  if(page==='ann'){
+    m.innerHTML=`<div class="top"><div><h1>Оголошення</h1><p>Одне повідомлення — у застосунок, Telegram, Viber і на пошту</p></div></div>
+    <div class="g2"><div class="card"><h3>Нове оголошення</h3>
+      <span class="label" style="margin-top:0">Заголовок</span><input class="input" id="an-t" placeholder="Напр.: Відключення води 27 грудня" oninput="prev()">
+      <span class="label">Текст</span><textarea class="input" id="an-x" placeholder="Що, коли й що робити мешканцям" oninput="prev()"></textarea>
+      <span class="label">Канали</span><div class="ch-row">${[['telegram','Telegram'],['viber','Viber'],['email','Email'],['pin','📌 Закріпити']].map(([k,n])=>`<button class="chip ${annCh.includes(k)?'on':''}" onclick="togCh('${k}')">${n}</button>`).join('')}</div>
+      <span class="label">Так побачать мешканці</span><div class="preview"><div class="bubble"><b id="pv-t">Заголовок оголошення</b><p id="pv-x">Текст оголошення</p></div></div>
+      <button class="btn pri block" style="margin-top:16px;height:48px" onclick="sendAnn()">Надіслати ${s.building.apts} квартирам</button></div>
+      <div class="card"><h3>Надіслані</h3>${s.announcements.map(a=>`<div style="padding:12px 0;border-bottom:1px solid var(--line2)"><b style="font-size:14.5px">${a.pinned?'📌 ':''}${a.title}</b><p class="muted" style="font-size:13px;margin:4px 0 6px;line-height:1.45">${a.text}</p><div class="faint" style="font-size:12px">${ago(a.date)} · ${(a.channels||[]).join(', ')||'застосунок'} · прочитали ${Math.min(120,58+((a.id*37)%50))} квартир</div></div>`).join('')}</div></div>`;
+  }
+  if(page==='polls'){
+    m.innerHTML=`<div class="top"><div><h1>Голосування</h1><p>Онлайн-опитування замість паперових листків</p></div></div>
+    <div class="g2"><div>${s.polls.map(p=>{const tot=p.votes.reduce((a,b)=>a+b,0),open=p.ends>Date.now(),q=Math.round(tot/s.building.apts*100);
+      return `<div class="card" style="margin-bottom:14px"><h3>${p.q} ${open?'<span class="pill" style="background:var(--green2);color:var(--green)">триває</span>':'<span class="pill" style="background:#EFEDE7;color:var(--ink2)">завершено</span>'}</h3>
+      ${p.options.map((o,i)=>{const pc=tot?Math.round(p.votes[i]/tot*100):0;return `<div style="margin-bottom:11px"><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px"><span>${o}</span><b>${p.votes[i]} · ${pc}%</b></div><div class="bar"><i style="width:${pc}%"></i></div></div>`}).join('')}
+      <div class="faint" style="font-size:12.5px;margin-top:10px">Проголосували ${tot} з ${s.building.apts} квартир (${q}%) · ${q>=50?'кворум є ✓':'кворуму ще немає'} · ${open?'до кінця '+ago(p.ends).replace('ще ',''):'підсумок зафіксовано'}</div></div>`}).join('')}</div>
+      <div class="card"><h3>Нове голосування</h3>
+      <span class="label" style="margin-top:0">Питання</span><input class="input" id="pq" placeholder="Напр.: Замінити вхідні двері в під'їзді 3?">
+      <span class="label">Варіанти (кожен з нового рядка)</span><textarea class="input" id="po">Так\nНі\nУтримуюсь</textarea>
+      <span class="label">Тривалість</span><select class="input" id="pd"><option value="3">3 дні</option><option value="7" selected>7 днів</option><option value="14">14 днів</option></select>
+      <button class="btn pri block" style="margin-top:16px;height:48px" onclick="newPoll()">Запустити голосування</button></div></div>`;
+  }
+  if(page==='report'){
+    const mon=s.requests.filter(r=>Date.now()-r.created<30*864e5),cc={};mon.forEach(r=>cc[r.cat]=(cc[r.cat]||0)+1);
+    m.innerHTML=`<div class="top"><div><h1>Звіт для зборів</h1><p>Формується автоматично з даних за місяць</p></div><button class="btn pri" onclick="print()">⬇ Зберегти PDF</button></div>
+    <div class="report"><div class="faint" style="font-size:13px">${s.building.name} · ${s.building.city}</div><h2>Звіт правління за грудень 2026</h2>
+    <div class="grid4"><div><b>${mon.length}</b><small>заявок за місяць</small></div><div><b>${st.done}</b><small>виконано</small></div><div><b>${st.avgH} год</b><small>середній час закриття</small></div><div><b>${st.paidPct}%</b><small>квартир сплатили внески</small></div></div>
+    <h3 style="font-size:16px;margin-bottom:10px">Фінанси</h3>
+    <table><tr><td>Нараховано внесків</td><td style="text-align:right"><b>${money(st.fees)}</b></td></tr><tr><td>Заборгованість на кінець місяця</td><td style="text-align:right"><b style="color:var(--red)">${money(st.debt)}</b></td></tr><tr><td>Боржників (квартир)</td><td style="text-align:right"><b>${st.debtors.length}</b></td></tr></table>
+    <h3 style="font-size:16px;margin:24px 0 10px">Заявки за категоріями</h3>
+    <div class="cats">${Object.entries(cc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div><span>${CATS[k].icon} ${CATS[k].name}</span><div class="bar"><i style="width:${v/mon.length*100}%"></i></div><b>${v}</b></div>`).join('')}</div>
+    <h3 style="font-size:16px;margin:24px 0 10px">Рішення голосувань</h3>
+    ${s.polls.map(p=>{const tot=p.votes.reduce((a,b)=>a+b,0),w=p.votes.indexOf(Math.max(...p.votes));return `<p style="margin-bottom:8px;font-size:14px">• ${p.q} — <b>${p.options[w]}</b> (${Math.round(p.votes[w]/tot*100)}%, проголосували ${tot} кв.)</p>`}).join('')}
+    <p class="faint" style="font-size:12px;margin-top:24px">Сформовано в «Двір» · ${new Date().toLocaleDateString('uk-UA')}</p></div>`;
+  }
+  if(openId)openReq(openId,true);
+}
+function renderKeep(el){const pos=el.selectionStart;render();const i=document.querySelector('.tools .input');i.focus();i.setSelectionRange(pos,pos)}
+let dragId=null;
+function drag(e,id){dragId=id;e.target.classList.add('drag');e.dataTransfer.effectAllowed='move'}
+function drop(e,st){e.preventDefault();document.querySelectorAll('.col').forEach(c=>c.classList.remove('over'));setStatus(dragId,st)}
+function setStatus(id,st){
+  Dvir.update(s=>{const r=s.requests.find(x=>x.id===id);if(!r||r.status===st)return;r.status=st;if(st!=='new'&&!r.master)r.master=r.cat==='lift'?MASTERS[2]:r.cat==='clean'?MASTERS[3]:r.cat==='light'?MASTERS[0]:MASTERS[1];if(st!=='new'&&!r.taken)r.taken=Date.now();if(st==='done')r.closed=Date.now()});
+  Dvir.toast('Заявка №'+id+' → '+STATUSES[st].name+'. Мешканця повідомлено.');
+}
+const D=document.getElementById('drawer');
+function openReq(id,keep){
+  openId=id;const s=Dvir.get(),r=s.requests.find(x=>x.id===id);if(!r){closeD();return}const c=CATS[r.cat],apt=s.apartments.find(a=>a.n===r.apt);
+  D.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><span class="faint" style="font-weight:650">Заявка №${r.id}</span><button class="btn ghost" onclick="closeD()">✕</button></div>
+  <div style="display:flex;gap:12px;align-items:center"><div class="ic" style="background:${c.bg}">${c.icon}</div><h3>${r.title}</h3></div>
+  <div style="margin:14px 0">${pill(r.status)}</div>
+  ${r.text?`<p style="line-height:1.5">${r.text}</p>`:''}
+  <div class="card" style="margin-top:14px;padding:14px;font-size:14px;display:grid;gap:6px"><div><span class="muted">Мешканець:</span> ${apt?apt.owner:''}, кв. ${r.apt}</div><div><span class="muted">Під'їзд / поверх:</span> ${apt?apt.entrance+' / '+apt.floor:''}</div><div><span class="muted">Створено:</span> ${ago(r.created)}</div><div><span class="muted">Фото:</span> ${r.photos||'немає'}</div></div>
+  <span class="label">Виконавець</span><select class="input" onchange="assign(${r.id},this.value)"><option value="">— не призначено —</option>${MASTERS.map(x=>`<option ${r.master===x?'selected':''}>${x}</option>`).join('')}</select>
+  <span class="label">Статус</span><div class="chips">${Object.keys(STATUSES).map(k=>`<button class="chip ${r.status===k?'on':''}" onclick="setStatus(${r.id},'${k}')">${STATUSES[k].name}</button>`).join('')}</div>
+  <p class="faint" style="font-size:12.5px;margin-top:18px">Виконавець отримує заявку в Telegram-бот і сам змінює статус із фото результату.</p>`;
+  D.classList.add('open');
+}
+function closeD(){openId=null;D.classList.remove('open')}
+function assign(id,v){Dvir.update(s=>{const r=s.requests.find(x=>x.id===id);r.master=v;if(v&&r.status==='new'){r.status='work';r.taken=Date.now()}});if(v)Dvir.toast('Заявку передано: '+v.split(' · ')[0])}
+function remind(n){Dvir.toast('Нагадування надіслано кв. '+n+' у Viber і Telegram')}
+function remindAll(){const k=stats(Dvir.get()).debtors.length;Dvir.toast('Нагадування надіслано '+k+' квартирам')}
+function prev(){document.getElementById('pv-t').textContent=document.getElementById('an-t').value||'Заголовок оголошення';document.getElementById('pv-x').textContent=document.getElementById('an-x').value||'Текст оголошення'}
+function togCh(k){const t=document.getElementById('an-t').value,x=document.getElementById('an-x').value;annCh=annCh.includes(k)?annCh.filter(c=>c!==k):annCh.concat(k);render();document.getElementById('an-t').value=t;document.getElementById('an-x').value=x;prev()}
+function sendAnn(){const t=document.getElementById('an-t').value.trim(),x=document.getElementById('an-x').value.trim();if(!t||!x){Dvir.toast('Заповніть заголовок і текст');return}
+  Dvir.update(s=>{const pin=annCh.includes('pin');if(pin)s.announcements.forEach(a=>a.pinned=false);s.announcements.unshift({id:Date.now(),title:t,text:x,date:Date.now(),pinned:pin,channels:annCh.filter(c=>c!=='pin')})});Dvir.toast('Оголошення надіслано 120 квартирам')}
+function newPoll(){const q=document.getElementById('pq').value.trim(),o=document.getElementById('po').value.split('\n').map(x=>x.trim()).filter(Boolean),d=+document.getElementById('pd').value;
+  if(!q||o.length<2){Dvir.toast('Додайте питання і щонайменше 2 варіанти');return}
+  Dvir.update(s=>s.polls.unshift({id:Date.now(),q,note:'Голосування правління',options:o,votes:o.map(()=>0),my:null,ends:Date.now()+d*864e5}));Dvir.toast('Голосування запущено. Мешканці отримали сповіщення.')}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==page){page=h;render()}});
+Dvir.on(()=>{const a=document.activeElement;if(a&&a.matches&&a.matches('input,textarea,select'))return;render()});render();
+</script>
+</body>
+</html>

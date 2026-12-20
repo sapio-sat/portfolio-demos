@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Двір — кабінет мешканця</title>
+<link rel="stylesheet" href="../assets/ui.css">
+<style>
+body{min-height:100vh}
+.stage{display:flex;align-items:center;justify-content:center;gap:70px;min-height:100vh;padding:30px 30px 60px}
+.side{max-width:360px}
+.side h1{font-size:40px;letter-spacing:-1.5px;line-height:1.05;margin:18px 0 14px}
+.side p{color:var(--ink2);line-height:1.55;font-size:16px}
+.side ul{list-style:none;margin:22px 0 26px;display:grid;gap:10px}
+.side li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--ink2)}
+.side li b{color:var(--ink)}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--green2);color:var(--green);font-weight:700;font-size:13px;border-radius:30px;padding:7px 14px}
+.device{width:390px;height:800px;border-radius:54px;background:#0E1813;padding:12px;box-shadow:0 40px 90px rgba(18,32,26,.28);flex:none;position:relative}
+.device:before{content:"";position:absolute;top:22px;left:50%;transform:translateX(-50%);width:110px;height:30px;border-radius:20px;background:#0E1813;z-index:5}
+.screen{width:100%;height:100%;border-radius:43px;background:var(--bg);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.view{flex:1;overflow-y:auto;padding:58px 18px 96px;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.tabs{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line2);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px 22px;z-index:4}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:650;color:var(--ink3);padding:4px 0}
+.tab svg{width:23px;height:23px}
+.tab.on{color:var(--green)}
+.hi{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.hi h2{font-size:24px;letter-spacing:-.6px}
+.hi .sub{font-size:13px;color:var(--ink2);margin-top:2px}
+.ava{width:42px;height:42px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center;font-weight:800}
+.bal{background:var(--ink);color:#fff;border-radius:22px;padding:20px;position:relative;overflow:hidden}
+.bal:after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(var(--lime) 0,transparent 70%);opacity:.25}
+.bal .t{font-size:13px;opacity:.7}
+.bal .sum{font-size:34px;font-weight:800;letter-spacing:-1px;margin:6px 0 2px}
+.bal .d{font-size:12.5px;opacity:.7}
+.bal .row{display:flex;gap:8px;margin-top:16px}
+.bal .paid{display:flex;align-items:center;gap:8px;color:var(--lime);font-weight:700;margin-top:14px;font-size:14px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 22px}
+.q{background:#fff;border-radius:16px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12.5px;font-weight:650;text-align:center}
+.q .ic{width:40px;height:40px}
+.sec-t{font-size:16px;font-weight:750;letter-spacing:-.2px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+.sec-t a{font-size:13px;color:var(--green);font-weight:650}
+.ann{background:#fff;border-radius:16px;padding:14px 15px;margin-bottom:10px}
+.ann.pin{border:1.5px solid var(--lime);background:#FBFEF3}
+.ann b{font-size:14.5px;display:block;margin-bottom:4px}
+.ann p{font-size:13px;color:var(--ink2);line-height:1.45}
+.ann .m{font-size:11.5px;color:var(--ink3);margin-top:8px}
+.req{background:#fff;border-radius:16px;padding:13px;display:grid;grid-template-columns:38px 1fr auto;gap:11px;align-items:center;margin-bottom:9px;text-align:left;width:100%}
+.req .rt{font-size:14px;font-weight:650;line-height:1.25}
+.req .rs{font-size:12px;color:var(--ink2);margin-top:3px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#ECE9E1;border-radius:12px;padding:3px;margin-bottom:14px}
+.seg button{height:34px;border-radius:9px;font-size:13.5px;font-weight:650;color:var(--ink2)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.fab{position:absolute;right:18px;bottom:98px;z-index:4;height:52px;border-radius:17px;padding:0 20px;box-shadow:0 12px 26px rgba(18,32,26,.25)}
+.poll{background:#fff;border-radius:18px;padding:17px;margin-bottom:12px}
+.poll h4{font-size:16px;line-height:1.3;letter-spacing:-.2px}
+.poll .note{font-size:12.5px;color:var(--ink2);margin:5px 0 14px}
+.opt{width:100%;text-align:left;border:1.5px solid var(--line);border-radius:13px;padding:12px 13px;margin-bottom:8px;font-weight:650;font-size:14px;position:relative;overflow:hidden;display:flex;justify-content:space-between}
+.opt .fill{position:absolute;inset:0 auto 0 0;background:var(--green2);z-index:0;transition:width .6s}
+.opt span{position:relative;z-index:1}
+.opt.mine{border-color:var(--green)}
+.poll .foot{font-size:12px;color:var(--ink3);margin-top:6px;display:flex;justify-content:space-between}
+.meter{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px}
+.meter .top{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.meter .top b{font-size:15px}
+.meter .top small{display:block;font-size:12px;color:var(--ink2);font-weight:500}
+.mrow{display:flex;gap:8px}
+.mrow .input{height:44px;font-size:17px;font-weight:700;letter-spacing:.5px}
+.chart{display:flex;align-items:flex-end;gap:8px;height:84px;margin-top:14px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;color:var(--ink3)}
+.chart i{display:block;width:100%;border-radius:6px 6px 3px 3px;background:#DCEBE3}
+.chart div:last-child i{background:var(--green)}
+.tl{margin-top:16px;border-left:2px solid var(--line);padding-left:16px;display:grid;gap:14px}
+.tl div{position:relative;font-size:13.5px}
+.tl div:before{content:"";position:absolute;left:-22px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--line)}
+.tl div.ok:before{background:var(--green)}
+.tl small{display:block;color:var(--ink3);font-size:12px;margin-top:2px}
+.photo-drop{border:1.5px dashed var(--line);border-radius:13px;height:84px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink2);font-weight:600;font-size:14px;background:#fff;cursor:pointer;overflow:hidden}
+.photo-drop img{height:100%;width:100%;object-fit:cover}
+.pay-opt{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px;margin-bottom:9px;width:100%;text-align:left;font-weight:650}
+.pay-opt.on{border-color:var(--ink)}
+.empty{text-align:center;color:var(--ink3);padding:30px 10px;font-size:14px}
+
+.screen .modal-bg{position:absolute;align-items:flex-end;z-index:30}
+.screen .modal{max-width:none;border-radius:26px 26px 0 0;padding-bottom:34px}
+#toast-host .toast{position:absolute;left:18px;right:18px;bottom:162px;transform:translateY(16px);max-width:none}#toast-host .toast.show{transform:none}
+.q .dot{position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.q{position:relative}
+@media (max-width:860px){
+  .stage{padding:0;display:block}
+  .side{display:none}
+  .device{width:100%;height:100vh;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:var(--bg)}
+  .device:before{display:none}
+  .screen{border-radius:0}
+  .view{padding-top:22px}
+  .tabs{padding-bottom:calc(10px + env(safe-area-inset-bottom) + 34px)}
+  .fab{bottom:calc(110px + env(safe-area-inset-bottom))}
+  .view{padding-bottom:150px}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="side">
+    <a class="logo" href="../"><i><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#C8F169" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></i>Двір</a>
+    <h1>Кабінет мешканця</h1>
+    <p>Так «Двір» бачить мешканець із телефона: без завантаження застосунку, просто за посиланням чи QR у під'їзді.</p>
+    <ul>
+      <li>💳 <span><b>Сплатити внесок</b> у два дотики</span></li>
+      <li>🛠 <span><b>Подати заявку</b> з фото й стежити за статусом</span></li>
+      <li>🗳 <span><b>Голосувати</b> за рішення будинку онлайн</span></li>
+      <li>💧 <span><b>Передати показання</b> лічильників</span></li>
+    </ul>
+    <a class="btn pri" href="../admin/">Відкрити панель голови ОСББ →</a>
+    <p style="font-size:13px;margin-top:14px" class="faint">Спробуйте: подайте заявку тут — вона одразу з'явиться в панелі голови. <button style="text-decoration:underline;font-size:13px;color:var(--ink3)" onclick="Dvir.reset();Dvir.toast('Дані повернуто до початкових')">Скинути дані</button></p>
+  </div>
+
+  <div class="device"><div class="screen">
+    <div class="view" id="view"></div>
+    <button class="btn lime fab" id="fab" onclick="openNew()">＋ Нова заявка</button>
+    <nav class="tabs" id="tabs"></nav>
+    <div class="modal-bg" id="mbg" onclick="if(event.target===this)closeM()"><div class="modal" id="modal"></div></div>
+    <div id="toast-host"></div>
+  </div></div>
+</div>
+
+
+
+<script src="../assets/store.js"></script>
+<script>
+const {CATS,STATUSES,ago,money}=Dvir;
+let tab=location.hash.slice(1)||'home', reqScope='mine', newReq={cat:'light',photo:null};
+const I={
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+ req:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>',
+ vote:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"/><path d="M5 7h14v13H5z"/><path d="M8 3h8v4H8z"/></svg>',
+ meter:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>'};
+const TABS=[['home','Головна'],['req','Заявки'],['vote','Голосування'],['meter','Лічильники']];
+
+function pill(s){const x=STATUSES[s];return `<span class="pill" style="background:${x.bg};color:${x.fg}">${x.name}</span>`}
+function reqRow(r){const c=CATS[r.cat];return `<button class="req" onclick="openReq(${r.id})"><div class="ic" style="background:${c.bg}">${c.icon}</div><div><div class="rt">${r.title}</div><div class="rs">№${r.id} · кв. ${r.apt} · ${ago(r.created)}</div></div>${pill(r.status)}</button>`}
+
+function render(){
+  const s=Dvir.get(), me=s.apartments.find(a=>a.n===s.me.apt);
+  document.getElementById('tabs').innerHTML=TABS.map(([k,n])=>`<button class="tab ${tab===k?'on':''}" onclick="go('${k}')">${I[k]}${n}</button>`).join('');
+  document.getElementById('fab').style.display=tab==='req'?'':'none';
+  const v=document.getElementById('view');
+  if(tab==='home'){
+    const mine=s.requests.filter(r=>r.apt===s.me.apt&&r.status!=='done');
+    const pinned=s.announcements.find(a=>a.pinned)||s.announcements[0];
+    const poll=s.polls.find(p=>p.ends>Date.now());
+    v.innerHTML=`
+    <div class="hi"><div><h2>Добрий день, Ірино</h2><div class="sub">кв. ${s.me.apt} · ${s.building.name}</div></div><div class="ava">ІК</div></div>
+    <div class="bal">
+      <div class="t">${me.debt?'До сплати за грудень':'Внески за грудень'}</div>
+      <div class="sum">${money(me.debt||0)}</div>
+      <div class="d">Площа ${me.area} м² · тариф 14,50 грн/м²</div>
+      ${me.debt?`<div class="row"><button class="btn lime" style="flex:1" onclick="openPay()">Сплатити</button><button class="btn" style="background:rgba(255,255,255,.12);color:#fff" onclick="openHistory()">Історія</button></div>`:`<div class="paid">✓ Сплачено. Дякуємо! <button style="color:#fff;opacity:.7;text-decoration:underline;font-size:13px;margin-left:auto" onclick="openHistory()">Історія</button></div>`}
+    </div>
+    <div class="quick">
+      <button class="q" onclick="go('req');setTimeout(openNew,50)"><div class="ic" style="background:#FFF1E0">🛠</div>Нова заявка</button>
+      <button class="q" onclick="go('meter')"><div class="ic" style="background:#E6F0FC">💧</div>Показання</button>
+      <button class="q" onclick="go('vote')"><div class="ic" style="background:#E3F1EA">🗳</div>Голосування${poll&&poll.my===null?'<i class="dot"></i>':''}</button>
+    </div>
+    <div class="sec-t">Оголошення</div>
+    ${s.announcements.slice(0,2).map(a=>`<div class="ann ${a===pinned&&a.pinned?'pin':''}"><b>${a.pinned?'📌 ':''}${a.title}</b><p>${a.text}</p><div class="m">${ago(a.date)} · голова ОСББ</div></div>`).join('')}
+    <div class="sec-t" style="margin-top:20px">Мої заявки <a href="#req" onclick="go('req');return false">Усі</a></div>
+    ${mine.length?mine.map(reqRow).join(''):'<div class="empty">Активних заявок немає</div>'}`;
+  }
+  if(tab==='req'){
+    const list=s.requests.filter(r=>reqScope==='all'||r.apt===s.me.apt).sort((a,b)=>b.created-a.created);
+    v.innerHTML=`<div class="hi"><div><h2>Заявки</h2><div class="sub">Статуси оновлюються автоматично</div></div></div>
+    <div class="seg"><button class="${reqScope==='mine'?'on':''}" onclick="reqScope='mine';render()">Мої</button><button class="${reqScope==='all'?'on':''}" onclick="reqScope='all';render()">Усі в будинку</button></div>
+    ${list.length?list.map(reqRow).join(''):'<div class="empty">Ви ще не подавали заявок.<br>Натисніть «Нова заявка».</div>'}`;
+  }
+  if(tab==='vote'){
+    v.innerHTML=`<div class="hi"><div><h2>Голосування</h2><div class="sub">1 квартира — 1 голос</div></div></div>`+s.polls.map(p=>{
+      const tot=p.votes.reduce((a,b)=>a+b,0), open=p.ends>Date.now(), show=p.my!==null||!open;
+      return `<div class="poll"><h4>${p.q}</h4><div class="note">${p.note}</div>
+      ${p.options.map((o,i)=>{const pc=tot?Math.round(p.votes[i]/tot*100):0;return `<button class="opt ${p.my===i?'mine':''}" ${show?'disabled':''} onclick="vote(${p.id},${i})"><i class="fill" style="width:${show?pc:0}%"></i><span>${p.my===i?'✓ ':''}${o}</span><span>${show?pc+'%':''}</span></button>`}).join('')}
+      <div class="foot"><span>${tot} з ${s.building.apts} квартир</span><span>${open?'Завершиться '+ago(p.ends).replace('ще ','через '):'Завершено'}</span></div></div>`}).join('');
+  }
+  if(tab==='meter'){
+    const box=(k,name,icon,bg)=>{const h=s.meters[k],last=h[h.length-1].v;
+      return `<div class="meter"><div class="top"><div class="ic" style="background:${bg}">${icon}</div><div><b>${name}</b><small>Останнє: ${last} м³ · ${h[h.length-1].m}</small></div></div>
+      <div class="mrow"><input class="input" id="m-${k}" inputmode="numeric" placeholder="${last+5}"><button class="btn pri" onclick="sendMeter('${k}')">Передати</button></div>
+      <div class="chart">${h.map((x,i)=>{const used=i?x.v-h[i-1].v:6;return `<div><i style="height:${Math.max(8,used*9)}px"></i>${x.m}</div>`}).join('')}</div>
+      <div class="faint" style="font-size:11.5px;margin-top:6px">Споживання за місяць, м³</div></div>`};
+    v.innerHTML=`<div class="hi"><div><h2>Лічильники</h2><div class="sub">Подайте до 25 числа</div></div></div>${box('cold','Холодна вода','💧','#E6F0FC')}${box('hot','Гаряча вода','🔥','#FFF1E0')}`;
+  }
+}
+function go(t){tab=t;history.replaceState(null,'','#'+t);document.getElementById('view').scrollTop=0;render()}
+const M=document.getElementById('modal'),MB=document.getElementById('mbg');
+function openM(h){M.innerHTML=h;MB.classList.add('open')}
+function closeM(){MB.classList.remove('open')}
+
+function openNew(){
+  newReq={cat:'light',photo:null};
+  const draw=()=>openM(`<h3>Нова заявка</h3><p class="muted" style="font-size:13.5px">Голова й майстер отримають її одразу.</p>
+  <span class="label">Що сталося</span><div class="chips">${Object.entries(CATS).map(([k,c])=>`<button class="chip ${newReq.cat===k?'on':''}" onclick="newReq.cat='${k}';keep()">${c.icon} ${c.name}</button>`).join('')}</div>
+  <span class="label">Коротко</span><input class="input" id="nr-t" placeholder="Напр.: не працює світло на 5 поверсі" value="${newReq.t||''}">
+  <span class="label">Деталі</span><textarea class="input" id="nr-d" placeholder="Де саме, з якого часу">${newReq.d||''}</textarea>
+  <span class="label">Фото</span><label class="photo-drop">${newReq.photo?`<img src="${newReq.photo}">`:'📷 Додати фото'}<input type="file" accept="image/*" hidden onchange="pickPhoto(this)"></label>
+  <button class="btn pri block" style="margin-top:18px;height:50px" onclick="submitReq()">Надіслати заявку</button>`);
+  window.keep=()=>{newReq.t=document.getElementById('nr-t').value;newReq.d=document.getElementById('nr-d').value;draw()};draw();
+}
+function pickPhoto(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{newReq.photo=e.target.result;keep()};r.readAsDataURL(f)}
+function submitReq(){
+  const t=document.getElementById('nr-t').value.trim();
+  if(t.length<4){document.getElementById('nr-t').focus();Dvir.toast('Опишіть проблему кількома словами');return}
+  let id;Dvir.update(s=>{id=s.nextId++;s.requests.unshift({id,cat:newReq.cat,title:t,text:document.getElementById('nr-d').value.trim(),apt:s.me.apt,status:'new',master:'',created:Date.now(),photos:newReq.photo?1:0})});
+  closeM();reqScope='mine';render();Dvir.toast('Заявку №'+id+' надіслано');
+  setTimeout(()=>{let took=false;Dvir.update(s=>{const r=s.requests.find(x=>x.id===id);if(r&&r.status==='new'){r.status='work';r.master=newReq.cat==='lift'?Dvir.MASTERS[2]:newReq.cat==='clean'?Dvir.MASTERS[3]:newReq.cat==='light'?Dvir.MASTERS[0]:Dvir.MASTERS[1];r.taken=Date.now();took=r.master}});if(took)Dvir.toast('🔧 '+took.split(' · ')[0]+' узяв заявку №'+id)},7000);
+}
+function openReq(id){
+  const s=Dvir.get(),r=s.requests.find(x=>x.id===id),c=CATS[r.cat];
+  const steps=[['Заявку створено',r.created,true],['Майстер призначений',r.taken||r.created+H(1),r.status!=='new'],['Виконано',r.closed,r.status==='done']];
+  openM(`<div style="display:flex;gap:12px;align-items:center"><div class="ic" style="background:${c.bg}">${c.icon}</div><div><h3 style="margin:0">${r.title}</h3><div class="faint" style="font-size:13px">№${r.id} · ${c.name} · кв. ${r.apt}</div></div></div>
+  <div style="margin:14px 0">${pill(r.status)}</div>
+  ${r.text?`<p style="line-height:1.5">${r.text}</p>`:''}
+  ${r.master?`<div class="card" style="margin-top:12px;padding:13px;display:flex;gap:10px;align-items:center"><div class="ava" style="width:36px;height:36px;font-size:13px">👷</div><div><b style="font-size:14px">${r.master}</b><div class="faint" style="font-size:12px">виконавець</div></div></div>`:''}
+  <div class="tl">${steps.map(([t,d,ok])=>`<div class="${ok?'ok':''}">${t}<small>${ok&&d?ago(d):'очікується'}</small></div>`).join('')}</div>
+  <button class="btn sec block" style="margin-top:20px" onclick="closeM()">Закрити</button>`);
+}
+function H(n){return n*3600e3}
+let payWay='apple';
+function openPay(){
+  const s=Dvir.get(),me=s.apartments.find(a=>a.n===s.me.apt);
+  const draw=()=>openM(`<h3>Сплата внеску</h3><p class="muted" style="font-size:13.5px">кв. ${me.n} · грудень 2026</p>
+  <div class="card" style="margin:16px 0;display:flex;justify-content:space-between;align-items:center"><span class="muted">До сплати</span><b style="font-size:24px;letter-spacing:-.5px">${money(me.debt)}</b></div>
+  ${[['apple','Apple Pay'],['google','Google Pay'],['card','💳 Картка будь-якого банку']].map(([k,n])=>`<button class="pay-opt ${payWay===k?'on':''}" onclick="payWay='${k}';drawPay()"><span style="width:20px">${payWay===k?'●':'○'}</span>${n}</button>`).join('')}
+  <p class="faint" style="font-size:12px;margin:10px 0 16px">Кошти йдуть напряму на рахунок ОСББ. Комісія 0 грн.</p>
+  <button class="btn pri block" style="height:50px" onclick="doPay()">Сплатити ${money(me.debt)}</button>`);
+  window.drawPay=draw;draw();
+}
+function doPay(){
+  M.innerHTML='<div style="text-align:center;padding:40px 0"><div style="font-size:15px" class="muted">Обробка платежу…</div></div>';
+  setTimeout(()=>{let sum;Dvir.update(s=>{const me=s.apartments.find(a=>a.n===s.me.apt);sum=me.debt;me.debt=0;s.payments.unshift({m:'Грудень',sum,paid:true,date:Date.now()})});
+    M.innerHTML=`<div style="text-align:center;padding:26px 0 6px"><div style="width:70px;height:70px;border-radius:50%;background:var(--lime);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:32px">✓</div><h3>Оплачено ${money(sum)}</h3><p class="muted" style="margin:6px 0 20px">Квитанцію надіслано на пошту. Голова бачить оплату одразу.</p><button class="btn pri block" onclick="closeM()">Готово</button></div>`;render()},1100);
+}
+function openHistory(){
+  const s=Dvir.get();
+  openM(`<h3>Історія платежів</h3><div style="margin-top:14px">${s.payments.map(p=>`<div class="card" style="padding:14px;margin-bottom:8px;display:flex;justify-content:space-between"><div><b>${p.m}</b><div class="faint" style="font-size:12px">${ago(p.date)}</div></div><b style="color:var(--green)">${money(p.sum)}</b></div>`).join('')}</div><button class="btn sec block" style="margin-top:10px" onclick="closeM()">Закрити</button>`);
+}
+function vote(id,i){Dvir.update(s=>{const p=s.polls.find(x=>x.id===id);if(p.my!==null)return;p.my=i;p.votes[i]++});Dvir.toast('Ваш голос враховано');}
+function sendMeter(k){
+  const el=document.getElementById('m-'+k),v=parseInt(el.value,10),h=Dvir.get().meters[k],last=h[h.length-1].v;
+  if(!v){el.focus();return}
+  if(v<last){Dvir.toast('Показання не можуть бути меншими за '+last);return}
+  if(v-last>40){Dvir.toast('Перевірте: споживання '+(v-last)+' м³ — дуже багато');return}
+  Dvir.update(s=>{const hh=s.meters[k];if(hh[hh.length-1].m==='гру')hh[hh.length-1].v=v;else hh.push({m:'гру',v})});
+  Dvir.toast('Показання прийнято: '+v+' м³');
+}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==tab){tab=h;render()}});
+Dvir.on(render);render();
+</script>
+</body>
+</html>

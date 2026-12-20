@@ -3,23 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Двір — заявки мешканців для ОСББ</title>
+<title>Двір — сервіс для ОСББ: заявки, внески, голосування</title>
+<meta name="description" content="Двір — онлайн-сервіс для ОСББ і керуючих компаній: заявки мешканців з фото, оплата внесків, онлайн-голосування, оголошення в Telegram і Viber, звіт для зборів.">
+<link rel="stylesheet" href="assets/ui.css">
 <style>
-:root{--ink:#12201A;--ink2:#4F5D56;--bg:#F6F4EE;--green:#1F7A54;--green2:#E3F1EA;--lime:#C8F169;--card:#fff;--line:#E6E2D8}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{overflow-x:hidden}
-body{font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 .wrap{max-width:1240px;margin:0 auto;padding:0 40px}
-nav{display:flex;align-items:center;justify-content:space-between;height:84px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.5px}
-.logo i{width:34px;height:34px;border-radius:10px;background:var(--green);display:flex;align-items:center;justify-content:center}
-.menu{display:flex;gap:34px;font-size:15px;color:var(--ink2);font-weight:500}
+nav.top{display:flex;align-items:center;justify-content:space-between;height:84px}
+.menu{display:flex;gap:30px;font-size:15px;color:var(--ink2);font-weight:550}
+.menu a:hover{color:var(--ink)}
 .cta{display:flex;gap:10px;align-items:center}
-.btn{height:46px;padding:0 22px;border-radius:14px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px;border:0}
-.btn.pri{background:var(--ink);color:#fff}
-.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.btn.lime{background:var(--lime);color:var(--ink)}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:42px 0 70px}
+.btn{height:46px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:42px 0 80px}
 .tag{display:inline-flex;align-items:center;gap:8px;background:var(--green2);color:var(--green);font-weight:700;font-size:13px;border-radius:30px;padding:7px 14px}
 h1{font-size:62px;line-height:1.02;letter-spacing:-2.4px;margin:22px 0 20px;font-weight:800}
 h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--lime) 62%)}
@@ -33,88 +27,178 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--lime) 6
 .panel h4 span{font-size:12px;color:var(--ink2);font-weight:600}
 .row{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #F0EDE6}
 .row:last-child{border:0}
-.ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.row .ic{width:36px;height:36px;font-size:17px}
 .rt{font-size:14px;font-weight:650}
 .rs{font-size:12px;color:var(--ink2);margin-top:2px}
-.st{font-size:11.5px;font-weight:700;border-radius:8px;padding:4px 8px}
 .phone{position:absolute;left:-95px;bottom:0;width:210px;height:390px;border-radius:36px;background:#12201A;padding:9px;box-shadow:0 30px 60px rgba(18,32,26,.25)}
-.phone .s{background:#fff;border-radius:28px;height:100%;padding:34px 14px 14px;position:relative;overflow:hidden}
-.phone .s .q{font-size:13px;font-weight:800;margin-bottom:10px}
-.qr{width:96px;height:96px;margin:6px auto 12px;background:repeating-conic-gradient(var(--ink) 0 25%,#fff 0 50%) 0 0/16px 16px;border-radius:8px;border:6px solid #fff;outline:2px solid var(--ink)}
-.field{background:#F4F2EC;border-radius:10px;padding:9px 10px;font-size:11.5px;color:var(--ink2);margin-bottom:8px}
-.phone .btn{width:100%;height:38px;justify-content:center;font-size:13px;border-radius:11px}
+.phone .s{background:var(--bg);border-radius:28px;height:100%;padding:30px 12px 12px;overflow:hidden}
+.phone .bal{background:var(--ink);color:#fff;border-radius:16px;padding:12px}
+.phone .bal small{font-size:10px;opacity:.7}
+.phone .bal b{display:block;font-size:20px;letter-spacing:-.5px;margin:3px 0 8px}
+.phone .bal i{display:block;background:var(--lime);color:var(--ink);font-style:normal;font-weight:800;font-size:11px;text-align:center;border-radius:8px;padding:7px}
+.phone .mini{background:#fff;border-radius:12px;padding:9px;margin-top:8px;font-size:10.5px;font-weight:650;display:flex;gap:7px;align-items:center}
+.phone .mini span{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px}
 .badge{position:absolute;right:24px;bottom:30px;background:var(--lime);border-radius:18px;padding:14px 16px;font-size:13px;font-weight:700;box-shadow:0 16px 40px rgba(18,32,26,.12)}
-.badge b{display:block;font-size:26px;letter-spacing:-.6px}
-section.f{padding:20px 0 80px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
-.card{background:#fff;border-radius:22px;padding:26px}
-.card .n{width:44px;height:44px;border-radius:13px;background:var(--green2);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px}
-.card h3{font-size:19px;letter-spacing:-.3px;margin-bottom:8px}
-.card p{font-size:15px;line-height:1.5;color:var(--ink2)}
-h2{font-size:40px;letter-spacing:-1.3px;line-height:1.1;max-width:640px}
-@media (max-width:700px){
+.badge b{display:block;font-size:22px;letter-spacing:-.6px}
+section{padding:70px 0}
+.kicker{font-size:13px;font-weight:800;color:var(--green);letter-spacing:.6px;text-transform:uppercase}
+h2{font-size:42px;letter-spacing:-1.4px;line-height:1.08;max-width:700px;margin-top:10px}
+.sub{font-size:18px;color:var(--ink2);line-height:1.5;max-width:620px;margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.step{background:#fff;border-radius:22px;padding:26px;position:relative}
+.step .no{font-size:13px;font-weight:800;color:var(--ink3)}
+.step h3{font-size:20px;letter-spacing:-.4px;margin:12px 0 8px}
+.step p{color:var(--ink2);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.feat{background:#fff;border-radius:22px;padding:26px}
+.feat .ic{width:46px;height:46px;border-radius:14px;font-size:22px;margin-bottom:18px}
+.feat h3{font-size:19px;letter-spacing:-.3px;margin-bottom:8px}
+.feat p{font-size:15px;line-height:1.5;color:var(--ink2)}
+.try{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+.tcard{border-radius:26px;padding:30px;display:flex;flex-direction:column;gap:14px;min-height:300px;position:relative;overflow:hidden;transition:transform .2s}
+.tcard:hover{transform:translateY(-4px)}
+.tcard.dark{background:var(--ink);color:#fff}
+.tcard.light{background:var(--lime)}
+.tcard h3{font-size:28px;letter-spacing:-.8px;line-height:1.1}
+.tcard p{line-height:1.5;opacity:.8;max-width:330px}
+.tcard .btn{margin-top:auto;align-self:flex-start}
+.tcard .art{position:absolute;right:-20px;bottom:-30px;font-size:150px;opacity:.18;transform:rotate(-10deg)}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.price{background:#fff;border-radius:22px;padding:28px;display:flex;flex-direction:column}
+.price.hot{background:var(--ink);color:#fff}
+.price h3{font-size:18px}
+.price .v{font-size:40px;font-weight:800;letter-spacing:-1.4px;margin:14px 0 2px}
+.price .v small{font-size:15px;font-weight:600;opacity:.6;letter-spacing:0}
+.price .n{font-size:13.5px;opacity:.65}
+.price ul{list-style:none;margin:20px 0 26px;display:grid;gap:10px;font-size:14.5px}
+.price li:before{content:"✓";color:var(--green);font-weight:800;margin-right:9px}
+.price.hot li:before{color:var(--lime)}
+.price .btn{margin-top:auto}
+.faq{max-width:820px;margin-top:30px}
+details{background:#fff;border-radius:18px;padding:20px 22px;margin-bottom:10px}
+summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary:after{content:"+";font-size:22px;line-height:1;color:var(--ink3)}
+details[open] summary:after{content:"−"}
+details p{color:var(--ink2);line-height:1.55;margin-top:10px}
+.final{background:var(--ink);color:#fff;border-radius:32px;padding:56px;display:flex;justify-content:space-between;align-items:center;gap:30px}
+.final h2{color:#fff;margin:0}
+.final p{opacity:.7;margin-top:12px;font-size:17px}
+footer{padding:36px 0 50px;color:var(--ink3);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:900px){
   .wrap{padding:0 20px}
-  nav{height:64px}.menu,.cta .sec{display:none}
+  nav.top{height:64px}.menu,.cta .sec{display:none}
   .btn{height:42px;padding:0 16px;font-size:14px}
   .hero{grid-template-columns:1fr;padding:20px 0 40px;gap:20px}
   h1{font-size:38px;letter-spacing:-1.3px;margin:16px 0 14px}
   .lead{font-size:16px}
-  .hero .cta{margin-top:22px}.hero .cta .btn{flex:1;justify-content:center}
+  .hero .cta{margin-top:22px}.hero .cta .btn{flex:1}
   .proof{gap:14px;margin-top:24px;font-size:12px}.proof b{font-size:16px;white-space:nowrap}
   .mock{height:330px}
   .panel{width:100%;left:0;right:auto;top:0;padding:16px}
   .panel .row:nth-child(n+4){display:none}
   .phone,.badge{display:none}
-  .grid{grid-template-columns:1fr}
-  h2{font-size:28px}
+  section{padding:44px 0}
+  h2{font-size:29px;letter-spacing:-.9px}
+  .sub{font-size:16px}
+  .steps,.grid,.prices,.try{grid-template-columns:1fr}
+  .tcard{min-height:240px}
+  .final{flex-direction:column;align-items:flex-start;padding:30px}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav>
-    <div class="logo"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8F169" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></i>Двір</div>
-    <div class="menu"><span>Можливості</span><span>Для голів ОСББ</span><span>Ціни</span><span>Питання</span></div>
-    <div class="cta"><button class="btn sec">Увійти</button><button class="btn pri">Спробувати безкоштовно</button></div>
+  <nav class="top">
+    <a class="logo" href="./"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8F169" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg></i>Двір</a>
+    <div class="menu"><a href="#how">Як це працює</a><a href="#features">Можливості</a><a href="#try">Спробувати</a><a href="#prices">Ціни</a><a href="#faq">Питання</a></div>
+    <div class="cta"><a class="btn sec" href="admin/">Увійти</a><a class="btn pri" href="admin/">Спробувати безкоштовно</a></div>
   </nav>
 
   <div class="hero">
     <div>
       <span class="tag">● Для ОСББ та керуючих компаній</span>
-      <h1>Заявки мешканців <em>без хаосу</em> в чатах</h1>
-      <p class="lead">Мешканець сканує QR у під'їзді й описує проблему з фото. Заявка одразу йде майстру, голова бачить статус, а на зборах є звіт.</p>
-      <div class="cta"><button class="btn pri">Підключити будинок</button><button class="btn sec">Як це працює</button></div>
+      <h1>Будинок під контролем <em>без хаосу</em> в чатах</h1>
+      <p class="lead">Заявки з фото, оплата внесків, голосування й оголошення — в одному сервісі. Мешканцям не треба нічого встановлювати, голова бачить усе в одній панелі.</p>
+      <div class="cta"><a class="btn pri" href="admin/">Відкрити панель голови</a><a class="btn sec" href="app/">Кабінет мешканця</a></div>
       <div class="proof"><div><b>2 хв</b>на підключення</div><div><b>0 застосунків</b>для мешканців</div><div><b>UA · RU · EN</b>інтерфейс</div></div>
     </div>
     <div class="mock">
       <div class="panel">
-        <h4>Заявки · Будинок на Фонтанській, 14 <span>сьогодні</span></h4>
-        <div class="row"><div class="ic" style="background:#FFF1E0">💡</div><div><div class="rt">Не світить лампа на 3 поверсі</div><div class="rs">Під'їзд 2 · кв. 41 · 2 фото</div></div><span class="st" style="background:#FFF1E0;color:#B4580B">Нова</span></div>
-        <div class="row"><div class="ic" style="background:#E6F0FC">💧</div><div><div class="rt">Протікає дах над 9 поверхом</div><div class="rs">Під'їзд 1 · майстер Олег</div></div><span class="st" style="background:#E6F0FC;color:#1D6FD1">В роботі</span></div>
-        <div class="row"><div class="ic" style="background:#E3F1EA">🚪</div><div><div class="rt">Не зачиняються двері в під'їзд</div><div class="rs">Під'їзд 3 · закрито за 4 год</div></div><span class="st" style="background:#E3F1EA;color:#1F7A54">Виконано</span></div>
-        <div class="row"><div class="ic" style="background:#F3EEFF">🛗</div><div><div class="rt">Ліфт зупиняється між поверхами</div><div class="rs">Під'їзд 2 · передано в сервіс</div></div><span class="st" style="background:#F3EEFF;color:#6B4BD6">Підрядник</span></div>
+        <h4>Заявки · Фонтанська, 14 <span>сьогодні</span></h4>
+        <div class="row"><div class="ic" style="background:#FFF1E0">💡</div><div><div class="rt">Не світить лампа на 3 поверсі</div><div class="rs">Під'їзд 2 · кв. 41 · 2 фото</div></div><span class="pill" style="background:#FFF1E0;color:#B4580B">Нова</span></div>
+        <div class="row"><div class="ic" style="background:#E6F0FC">💧</div><div><div class="rt">Протікає дах над 9 поверхом</div><div class="rs">Під'їзд 1 · майстер Віктор</div></div><span class="pill" style="background:#E6F0FC;color:#1D6FD1">В роботі</span></div>
+        <div class="row"><div class="ic" style="background:#E3F1EA">🚪</div><div><div class="rt">Не зачиняються двері в під'їзд</div><div class="rs">Під'їзд 3 · закрито за 4 год</div></div><span class="pill" style="background:#E3F1EA;color:#1F7A54">Виконано</span></div>
+        <div class="row"><div class="ic" style="background:#F3EEFF">🛗</div><div><div class="rt">Ліфт зупиняється між поверхами</div><div class="rs">Під'їзд 2 · передано в сервіс</div></div><span class="pill" style="background:#F3EEFF;color:#6B4BD6">Підрядник</span></div>
       </div>
       <div class="phone"><div class="s">
-        <div class="q">Нова заявка</div>
-        <div class="qr"></div>
-        <div class="field">Що сталося?</div>
-        <div class="field">📷 Додати фото</div>
-        <div class="field">Квартира №</div>
-        <button class="btn lime">Надіслати</button>
+        <div class="bal"><small>До сплати за грудень</small><b>1 160 грн</b><i>Сплатити</i></div>
+        <div class="mini"><span style="background:#FFF1E0">🛠</span>Нова заявка</div>
+        <div class="mini"><span style="background:#E3F1EA">🗳</span>Камери у дворі?</div>
+        <div class="mini"><span style="background:#E6F0FC">💧</span>Показання води</div>
       </div></div>
-      <div class="badge"><b>87%</b>заявок закрито вчасно</div>
+      <div class="badge"><b>1 хв</b>від заявки до майстра</div>
     </div>
   </div>
 </div>
 
-<section class="f"><div class="wrap">
-  <h2>Усе, що потрібно голові ОСББ, в одному місці</h2>
-  <div class="grid">
-    <div class="card"><div class="n">📱</div><h3>QR у кожному під'їзді</h3><p>Мешканці подають заявку з телефона без реєстрації та застосунків.</p></div>
-    <div class="card"><div class="n">👷</div><h3>Майстри в Telegram</h3><p>Заявка приходить виконавцю в бот, він змінює статус і додає фото результату.</p></div>
-    <div class="card"><div class="n">📊</div><h3>Звіт для зборів</h3><p>Кількість заявок, терміни та витрати за місяць — одним PDF.</p></div>
+<section id="how"><div class="wrap">
+  <div class="kicker">Як це працює</div>
+  <h2>Три кроки — і будинок працює в «Двір»</h2>
+  <div class="steps">
+    <div class="step"><div class="no">01</div><h3>Голова додає будинок</h3><p>Під'їзди, квартири й площі імпортуються з Excel. Сервіс одразу рахує внески за тарифом.</p></div>
+    <div class="step"><div class="no">02</div><h3>Мешканці отримують QR</h3><p>Наклейки в під'їздах і посилання в чаті будинку. Вхід за номером телефону — без паролів і застосунків.</p></div>
+    <div class="step"><div class="no">03</div><h3>Усе йде через одну панель</h3><p>Заявки потрапляють майстрам у Telegram, оплати — на рахунок ОСББ, а звіт для зборів збирається сам.</p></div>
   </div>
 </div></section>
-<div style="position:fixed;left:0;right:0;bottom:0;background:#12201A;color:#C8F169;font:600 13px -apple-system,Arial,sans-serif;text-align:center;padding:9px 12px;z-index:9">Демо-проєкт для портфоліо: сервіс «Двір» вигаданий, дані умовні.</div>
+
+<section id="features" style="padding-top:20px"><div class="wrap">
+  <div class="kicker">Можливості</div>
+  <h2>Усе, що потрібно голові ОСББ, в одному місці</h2>
+  <div class="grid">
+    <div class="feat"><div class="ic" style="background:#FFF1E0">🛠</div><h3>Заявки з фото</h3><p>Мешканець описує проблему з телефона, бачить, хто з майстрів її взяв, і отримує сповіщення, коли все готово.</p></div>
+    <div class="feat"><div class="ic" style="background:#E3F1EA">💳</div><h3>Оплата внесків</h3><p>Apple Pay, Google Pay або картка — гроші йдуть напряму на рахунок ОСББ. Боржникам автоматичні нагадування.</p></div>
+    <div class="feat"><div class="ic" style="background:#F3EEFF">🗳</div><h3>Онлайн-голосування</h3><p>Одна квартира — один голос, підрахунок кворуму в реальному часі й протокол для зборів.</p></div>
+    <div class="feat"><div class="ic" style="background:#E6F0FC">📣</div><h3>Оголошення всюди</h3><p>Одне повідомлення одночасно в застосунок, Telegram, Viber і на пошту. Видно, хто прочитав.</p></div>
+    <div class="feat"><div class="ic" style="background:#FDF6D8">💧</div><h3>Показання лічильників</h3><p>Мешканці передають показання до 25 числа, сервіс перевіряє помилки й показує споживання.</p></div>
+    <div class="feat"><div class="ic" style="background:#EFEDE7">📊</div><h3>Звіт для зборів</h3><p>Заявки, терміни, внески, борги та рішення голосувань — один PDF за місяць.</p></div>
+  </div>
+</div></section>
+
+<section id="try" style="padding-top:20px"><div class="wrap">
+  <div class="kicker">Спробуйте самі</div>
+  <h2>Відкрийте обидві сторони сервісу</h2>
+  <p class="sub">Подайте заявку в кабінеті мешканця — і побачите, як вона з'явиться в панелі голови. Перетягніть її в «Виконано» — і мешканець одразу отримає статус.</p>
+  <div class="try">
+    <a class="tcard dark" href="admin/"><div class="art">📊</div><span class="kicker" style="color:var(--lime)">Для голови</span><h3>Панель голови ОСББ</h3><p>Дошка заявок, внески й боржники, оголошення, голосування та звіт для зборів.</p><span class="btn lime">Відкрити панель →</span></a>
+    <a class="tcard light" href="app/"><div class="art">📱</div><span class="kicker" style="color:var(--ink)">Для мешканця</span><h3>Кабінет мешканця</h3><p>Оплата внеску, заявка з фото, голосування й показання лічильників — з телефона.</p><span class="btn pri">Відкрити кабінет →</span></a>
+  </div>
+</div></section>
+
+<section id="prices" style="padding-top:20px"><div class="wrap">
+  <div class="kicker">Ціни</div>
+  <h2>Платить ОСББ, мешканцям — безкоштовно</h2>
+  <div class="prices">
+    <div class="price"><h3>Старт</h3><div class="v">0 грн</div><div class="n">до 40 квартир</div><ul><li>Заявки з фото</li><li>Оголошення в застосунку</li><li>1 адміністратор</li></ul><a class="btn sec" href="admin/">Почати</a></div>
+    <div class="price hot"><h3>Будинок</h3><div class="v">4 грн <small>/ квартира / міс</small></div><div class="n">для будь-якого ОСББ</div><ul><li>Усе зі «Старту»</li><li>Оплата внесків і нагадування</li><li>Голосування з кворумом</li><li>Telegram і Viber</li><li>Звіт для зборів</li></ul><a class="btn lime" href="admin/">Спробувати 30 днів</a></div>
+    <div class="price"><h3>Керуюча компанія</h3><div class="v">Індивідуально</div><div class="n">від 5 будинків</div><ul><li>Кілька будинків в одній панелі</li><li>Ролі для диспетчерів і майстрів</li><li>Інтеграція з бухгалтерією</li></ul><a class="btn sec" href="#faq">Обговорити</a></div>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:20px"><div class="wrap">
+  <div class="kicker">Питання</div>
+  <h2>Часті питання</h2>
+  <div class="faq">
+    <details open><summary>Чи треба мешканцям щось встановлювати?</summary><p>Ні. Кабінет відкривається в браузері за посиланням або QR-кодом у під'їзді. За бажанням його можна додати на головний екран телефона як звичайний застосунок.</p></details>
+    <details><summary>Куди йдуть гроші за внески?</summary><p>Напряму на рахунок ОСББ через платіжного провайдера. «Двір» не тримає кошти мешканців, лише показує, хто й коли сплатив.</p></details>
+    <details><summary>Як майстри отримують заявки?</summary><p>Через Telegram-бот: заявка приходить з адресою, фото й контактом мешканця. Майстер одним дотиком бере її в роботу й закриває з фото результату.</p></details>
+    <details><summary>Чи можна перенести дані з Excel?</summary><p>Так. Список квартир, власників, площ і боргів імпортується з таблиці за кілька хвилин.</p></details>
+    <details><summary>Чи підходить для керуючої компанії?</summary><p>Так, на тарифі «Керуюча компанія» кілька будинків ведуться в одній панелі, з окремими ролями для диспетчерів і майстрів.</p></details>
+  </div>
+</div></section>
+
+<div class="wrap">
+  <div class="final"><div><h2>Переведіть будинок у «Двір»</h2><p>Підключення за 2 хвилини. Перші 30 днів — безкоштовно.</p></div><a class="btn lime" style="height:54px;padding:0 28px;font-size:16px" href="admin/">Спробувати безкоштовно</a></div>
+  <footer><span>© 2026 Двір</span><span>Сервіс для ОСББ та керуючих компаній</span></footer>
+</div>
 </body>
 </html>
